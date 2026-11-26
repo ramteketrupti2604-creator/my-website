@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simplifying Compliance For Research Analysts</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Roboto',sans-serif}
+body{background:#fff;color:#111;overflow-x:hidden}
+.container{max-width:1440px;margin:auto;padding:0 100px;position:relative}
+nav{display:flex;align-items:center;justify-content:space-between;height:100px;position:relative}
+.logo{display:flex;align-items:center}
+.logo img{height:58px;width:158.71px;object-fit:contain}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{text-decoration:none;color:#222;font-size:18px;font-weight:500;padding:10px}
+.nav-links a.active{color:#4356D6}
+.nav-links a:hover{color:#4356D6}
+.btn-blue{background:#4356D6;color:#fff;border:none;padding:14px 22px;border-radius:8px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:16px;transition:0.3s}
+.btn-blue img{width:18px;height:18px}
+.btn-outline{background:#fff;color:#4356D6;border:1.5px solid #4356D6;padding:12px 24px;border-radius:8px;font-weight:600;cursor:pointer;font-size:16px;transition:0.3s}
+.btn-blue:hover{background:#2F3EB0;transform:translateY(-1px)}
+.btn-outline:hover{background:#4356D6;color:#fff}
+.hamburger{display:none;font-size:28px;cursor:pointer;background:none;border:none;color:#111;padding:5px;line-height:1}
+.hero{display:flex;gap:0;align-items:flex-start;padding:56px 0 50px 0;height:auto;position:relative}
+.hero-left{width:606px;margin-left:-28px;margin-top:24px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center}
+.hero-left h1{font-size:64px;line-height:76.8px;font-weight:700;width:620px;max-width:620px;min-height:255px}
+.hero-left h1 .blue{color:#4356D6;text-decoration:none;border-bottom:3px solid #4356D6;padding-bottom:2px}
+.hero-left p{margin:18px 0;color:#555;font-size:18px;line-height:32px;max-width:606px}
+.check-list{list-style:none;margin:18px 0}
+.check-list li{margin:10px 0;font-size:18px;font-weight:400;display:flex;gap:10px;align-items:center}
+.check-list li::before{content:"✓";background:#4356D6;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+.hero-btns{display:flex;gap:24px;margin-top:22px}
+.hero-right{width:739.13px;height:607px;min-width:739.13px;flex-shrink:0;position:relative;text-align:right;display:flex;align-items:flex-start;justify-content:flex-end;opacity:1;transform:rotate(0deg)}
+.hero-right img{width:739.13px;height:607px;max-width:739.13px;min-width:739.13px;object-fit:contain;margin-top:0;margin-right:-23px;display:block;opacity:1;transform:rotate(0deg)}
+.section2{display:flex;gap:52px;align-items:flex-start;padding:50px 0 60px 0;width:1240px;max-width:1240px;height:auto;min-height:594px;position:relative;overflow:visible;margin-left:-28px}
+.s2-left{width:594px;height:594px;min-height:594px;margin-left:0;margin-top:0;padding-top:0;position:relative;flex-shrink:0;display:flex;flex-direction:column;justify-content:flex-start;gap:0;overflow:visible;padding-bottom:60px}
+.s2-left h2{font-size:48px;line-height:57.6px;font-weight:600;position:relative;height:auto;flex-shrink:0;margin:0;padding:0}
+.s2-left h2 .blue{color:#4356D6}
+.s2-left img.main-graph{width:594px;max-width:594px;height:400px;flex-shrink:0;margin:0;margin-top:20px;margin-bottom:30px;display:block;object-fit:contain;object-position:top center}
+.s2-left img.doodle-arrow{position:absolute;top:105px;left:500px;width:28px !important;height:95px !important;max-width:28px !important;min-width:28px !important;margin:0 !important;z-index:2;object-fit:contain;opacity:0.7;transform:none}
+.s2-left img.doodle-group{position:absolute !important;left:-28px !important;bottom:0 !important;width:137.33px !important;height:34.17px !important;max-width:137.33px !important;min-width:137.33px !important;margin:0 !important;padding:0 !important;display:block;object-fit:contain;opacity:0.6;z-index:1}
+.s2-right{width:594px;max-width:594px;height:auto;min-height:594px;flex-shrink:0;display:flex;flex-direction:column;justify-content:flex-start;gap:24px;padding:0;margin-top:0;padding-top:0;opacity:1;border-radius:0}
+.s2-right>p{color:#555;font-size:18px;line-height:27px;margin:0;padding:0}
+.card{display:flex;gap:11px;background:#FAFBFF;border:1px solid #E2E7FF;border-radius:8px;padding:20px;width:594px;max-width:594px;height:142px;min-height:142px;margin:0;box-shadow:none;flex-shrink:0;align-items:flex-start;opacity:1;box-sizing:border-box;transition:0.3s}
+.card:hover{box-shadow:0 8px 20px rgba(67,86,214,0.12);transform:translateY(-2px)}
+.card .icon{flex-shrink:0;width:48px;height:48px;background:#E5E5FF;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.card .icon img{width:28px;height:28px;object-fit:contain}
+.card h3{font-size:20px;font-weight:500;margin-bottom:6px}
+.card p{color:#666;font-size:18px;line-height:27px}
+@media(max-width:900px){
+  *{max-width:100% !important;box-sizing:border-box}
+  .container{padding:0 20px !important;width:100% !important}
+  .hamburger{display:block !important}
+  nav .btn-blue{display:none}
+  nav{height:76px}
+  .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:10px 0;box-shadow:0 10px 20px rgba(0,0,0,0.1);z-index:100}
+  .nav-links.show{display:flex !important}
+  .nav-links li{text-align:center}
+  .nav-links a{display:block;padding:14px}
+  .hero,.section2{flex-direction:column;text-align:center;height:auto;width:100% !important;max-width:100% !important;margin-left:0 !important;min-height:0;gap:20px}
+  .hero-left{width:100% !important;max-width:100% !important;margin:0 !important;margin-top:0;align-items:center;text-align:center}
+  .hero-left h1{font-size:54px;line-height:64.8px;width:100% !important;max-width:100% !important;min-height:0;text-align:center}
+  .hero-left p{max-width:100% !important;text-align:center}
+  .check-list{width:100%;display:flex;flex-direction:column;align-items:center}
+  .check-list li{justify-content:center;text-align:center}
+  .hero-btns{justify-content:center;width:100%}
+  .hero-right{width:100% !important;min-width:0 !important;height:auto;justify-content:center}
+  .hero-right img{width:100% !important;max-width:480px !important;min-width:0 !important;height:auto !important;margin:0 auto}
+  .s2-left{width:100% !important;max-width:100% !important;margin-left:0;height:auto;min-height:0;gap:24px;padding-bottom:0;align-items:center}
+  .s2-left h2{font-size:46px;line-height:55.2px;height:auto;width:100% !important;text-align:center}
+  .s2-left img.main-graph{width:100% !important;max-width:480px !important;height:auto;margin:0 auto;margin-bottom:0}
+  .s2-right{width:100% !important;max-width:100% !important;height:auto;min-height:0;gap:24px}
+  .s2-right>p{text-align:center}
+  .card{width:100% !important;max-width:100% !important;height:auto;min-height:0;text-align:left}
+  .doodle-arrow{display:none !important}
+  .doodle-group{position:static !important;margin:10px auto 0 !important;left:0 !important}
+}
+@media(max-width:480px){
+  .container{padding:0 16px !important}
+  .hero-left h1{font-size:38px !important;line-height:45.6px}
+  .hero-btns{flex-direction:column;width:100%}
+  .hero-btns .btn-blue{width:100% !important}
+  .hero-btns .btn-outline{width:100%}
+  .s2-left h2{font-size:34px !important;line-height:40.8px}
+  .hero-left p,.s2-right>p,.card p{font-size:16px;line-height:24px}
+  .card{padding:16px}
+}
+@media(max-width:900px){
+  html,body{overflow-x:hidden !important;width:100% !important}
+  .container{padding-left:16px !important;padding-right:16px !important;overflow:hidden}
+  nav{width:100% !important}
+  .logo{flex-shrink:0}
+  .logo img{width:110px !important;max-width:110px !important}
+  .hero{padding-left:0 !important;padding-right:0 !important;overflow:hidden}
+  .hero-left{margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important;min-width:0 !important}
+  .hero-left h1{min-width:0 !important;word-break:break-word}
+  .hero-left p{min-width:0 !important;word-break:break-word}
+  .section2{margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important;overflow:hidden}
+  .s2-left{min-width:0 !important}
+  .s2-left h2{min-width:0 !important}
+  .hero-right img,.s2-left img.main-graph{min-width:0 !important}
+}
+@media(max-width:480px){
+  .hero-left h1{font-size:34px !important;line-height:42px !important}
+  .s2-left h2{font-size:30px !important;line-height:38px !important}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <div class="logo"><img src="Logo.png" alt="Logo"></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Our Services</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="btn-blue"><img src="Contact-icon.png" alt=""> Contact Us</button>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('show')">☰</button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Simplifying<br><span class="blue">Compliance</span> For<br>Research Analysts</h1>
+      <p>Stay Focused On Your Insights—We'll Handle The Compliance. Our Expert Solutions Ensure Your Research Practices Meet Every Regulatory Requirement With Confidence And Ease</p>
+      <ul class="check-list">
+        <li>End-To-End Compliance Support</li>
+        <li>Regulatory Filings Made Simple</li>
+        <li>Tailored Solutions For Independent Analysts & Firms</li>
+      </ul>
+      <div class="hero-btns">
+        <button class="btn-blue">Get Started</button>
+        <button class="btn-outline">Book A Consultation</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="banner.png" alt="Analyst">
+    </div>
+  </section>
+
+  <section class="section2">
+    <div class="s2-left">
+      <h2>Why <span class="blue">Compliance Matters</span><br>For Research Analysts</h2>
+      <img src="path20605.png" class="doodle-arrow" alt="">
+      <img src="section2.png" class="main-graph" alt="Compliance Graph">
+      <img src="Group.png" class="doodle-group" alt="">
+    </div>
+    <div class="s2-right">
+      <p>In Today's Regulatory Environment, Even A Small Oversight Can Lead To Penalties, Reputational Risks, And Loss Of Client Trust. We Help Research Analysts And Firms Navigate Complex Compliance Requirements So They Can Focus On Delivering High-Quality Research Without Worry.</p>
+      <div class="card"><div class="icon"><img src="Regulatory Clarity.png" alt=""></div><div><h3>Regulatory Clarity</h3><p>We Decode Complex Compliance Rules Into Simple, Actionable Steps.</p></div></div>
+      <div class="card"><div class="icon"><img src="Hassle-Free Filings Clarity.png" alt=""></div><div><h3>Hassle-Free Filings Clarity</h3><p>From Registration To Ongoing Reporting—We Manage It End-To-End.</p></div></div>
+      <div class="card"><div class="icon"><img src="Risk Protection.png" alt=""></div><div><h3>Risk Protection</h3><p>Stay Ahead Of Audits, Inspections, And Compliance Gaps With Proactive Support.</p></div></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
